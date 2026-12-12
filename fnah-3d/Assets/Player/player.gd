@@ -86,40 +86,9 @@ func _input(event: InputEvent) -> void:
 	if current_phone_state == PhoneState.ACTIVE and event is InputEventMouse:
 		_send_input_to_phone(event)
 
-
 func _send_input_to_phone(event: InputEvent) -> void:
-	var viewport: SubViewport = phone_interface_ui.get_node_or_null("PhonePanel/ScreenViewportContainer/ScreenViewport")
-	if not viewport:
-		return
-
-	var mouse_pos = get_viewport().get_mouse_position()
-	var ray_origin = camera.project_ray_origin(mouse_pos)
-	var ray_end = ray_origin + camera.project_ray_normal(mouse_pos) * 3.0
-	
-	var space_state = get_world_3d().direct_space_state
-	var query = PhysicsRayQueryParameters3D.create(ray_origin, ray_end)
-	query.collide_with_areas = true
-	query.collide_with_bodies = true
-	
-	var result = space_state.intersect_ray(query)
-
-	if result and result.has("uv"):
-		var uv = result.uv
-		# Przeliczamy UV na pozycję w pikselach w SubViewport
-		var viewport_pos = Vector2(uv.x * viewport.size.x, uv.y * viewport.size.y)
-		
-		# KLUCZOWA ZMIANA: Obsługa kliknięcia i ruchu myszy
-		if event is InputEventMouseButton:
-			var mb_event = event.duplicate() as InputEventMouseButton
-			mb_event.position = viewport_pos
-			mb_event.global_position = viewport_pos
-			viewport.push_input(mb_event)
-			
-		elif event is InputEventMouseMotion:
-			var mm_event = event.duplicate() as InputEventMouseMotion
-			mm_event.position = viewport_pos
-			mm_event.global_position = viewport_pos
-			viewport.push_input(mm_event)
+	if phone_model and phone_model.has_method("push_mouse_event"):
+		phone_model.push_mouse_event(event, camera)
 
 func _unhandled_input(event):
 	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED and event is InputEventMouseMotion:
