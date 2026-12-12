@@ -14,6 +14,7 @@ var actual_tick = 0
 var Mietek_chance: float = 0.05 # szansa na Mietka 0.0 - 1.0, przy tym ustawieniu jakis raz na minute
 var Mietek_min: int = 30 # min tickow miedzy atakami
 var Mietek_max: int = 120 # max tickow miedzy atakami
+var Mietek_angle: int = 30 # dozwolony ruch kamery w stopniach
 var Mietek_attack: bool = false # czy atakuje
 var Mietek_return_tick: int = 0 # tick w ktorym zakonczyl atak
 var Mietek_scena = preload("res://Scenes/Przeciwnicy/Mietek.tscn")
