@@ -10,6 +10,13 @@ var czas: String = "00:00"
 
 func _ready() -> void:
 	GameManager.time_changed.connect(func(t): czas = t)
+	_setup_skin()
+
+# Nowy wygląd telefonu (dokłada się do istniejących węzłów, nic nie przenosi)
+func _setup_skin() -> void:
+	var skin := PhoneSkin.new()
+	skin.name = "PhoneSkin"
+	add_child(skin)
 
 func _process(delta: float) -> void:
 	zegar.text = czas
