@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://0n6kaimaikw"]
+
+[ext_resource type="PackedScene" uid="uid://bufcmco2jfal0" path="res://Assets/blend/drzwi_G.blend" id="1_o0ab8"]
+[ext_resource type="Script" uid="uid://c1quh5fsfgn4s" path="res://Scripts/drzwi_g.gd" id="2_35m10"]
+[ext_resource type="Script" uid="uid://cganpw5rlwa0w" path="res://Scripts/door_g_op.gd" id="3_fsumm"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pldky"]
+size = Vector3(0.2043457, 2.00708, 1.2023926)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fsumm"]
+size = Vector3(0.19384766, 2.0095215, 1.2002563)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_638rw"]
+size = Vector3(0.56970215, 0.4019165, 0.21484375)
+
+[node name="drzwi_G" unique_id=828573807 node_paths=PackedStringArray("view_point", "key_point", "col1", "col2", "key_skele", "key_area") instance=ExtResource("1_o0ab8")]
+script = ExtResource("2_35m10")
+view_point = NodePath("view_point")
+key_point = NodePath("key_point")
+col1 = NodePath("Armature/Skeleton3D/BoneAttachment3D_L/AnimatableBody3D/CollisionShape3D")
+col2 = NodePath("Armature/Skeleton3D/BoneAttachment3D_R/AnimatableBody3D/CollisionShape3D")
+key_skele = NodePath("Armature_001/Skeleton3D")
+key_area = NodePath("Armature_001/Skeleton3D/BoneAttachment3D/Area3D")
+
+[node name="BoneAttachment3D_L" type="BoneAttachment3D" parent="Armature/Skeleton3D" parent_id_path=PackedInt32Array(1866903074) index="5" unique_id=811387511]
+transform = Transform3D(1, -7.1054274e-15, 2.3841848e-07, 1.7185997e-07, 0.6931087, -0.72083294, -1.6524996e-07, 0.72083306, 0.69310856, 0, 0, -1.2)
+bone_name = "Drzwi L"
+bone_idx = 0
+
+[node name="AnimatableBody3D" type="AnimatableBody3D" parent="Armature/Skeleton3D/BoneAttachment3D_L" index="0" unique_id=216818044]
+script = ExtResource("3_fsumm")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Armature/Skeleton3D/BoneAttachment3D_L/AnimatableBody3D" index="0" unique_id=5612725]
+transform = Transform3D(1, 1.7146637e-07, 7.27602e-08, -1.7146633e-07, 0.6948216, 0.71918225, 7.276016e-08, -0.7191823, 0.6948218, -0.0008545568, 1.107275, -0.35359925)
+shape = SubResource("BoxShape3D_pldky")
+
+[node name="BoneAttachment3D_R" type="BoneAttachment3D" parent="Armature/Skeleton3D" parent_id_path=PackedInt32Array(1866903074) index="6" unique_id=184611473]
+transform = Transform3D(1, 0, 0, 0, 0.689655, 0.724138, 0, -0.72413796, 0.68965507, 0, 0, 1.2)
+bone_name = "Drzwi R"
+bone_idx = 2
+
+[node name="AnimatableBody3D" type="AnimatableBody3D" parent="Armature/Skeleton3D/BoneAttachment3D_R" index="0" unique_id=1760271736]
+script = ExtResource("3_fsumm")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Armature/Skeleton3D/BoneAttachment3D_R/AnimatableBody3D" index="0" unique_id=1843726105]
+transform = Transform3D(1, 0, 0, 0, 0.68243223, -0.7309487, 0, 0.7309488, 0.6824322, -0.0026855469, 1.1247108, 0.33103853)
+shape = SubResource("BoxShape3D_fsumm")
+
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="Armature_001/Skeleton3D" parent_id_path=PackedInt32Array(166176544) index="1" unique_id=2116744294]
+bone_name = "Key"
+bone_idx = 0
+
+[node name="Area3D" type="Area3D" parent="Armature_001/Skeleton3D/BoneAttachment3D" index="0" unique_id=792697665]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Armature_001/Skeleton3D/BoneAttachment3D/Area3D" index="0" unique_id=2029725223]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11053467, -0.0025939941, -0.022460938)
+shape = SubResource("BoxShape3D_638rw")
+
+[node name="view_point_inside" type="Node3D" parent="." index="3" unique_id=235616242]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.98459613, 0.9006419, 0)
+
+[node name="key_point_inside" type="Node3D" parent="." index="4" unique_id=1314569070]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.29637063, 0.7962196, 0.5808487)
+
+[node name="view_point_outside" type="Node3D" parent="." index="5" unique_id=621789949]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.9946228, 0.9006419, 0)
+
+[node name="key_point_outside" type="Node3D" parent="." index="6" unique_id=1027049642]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0.3093515, 0.77664053, -0.62000734)
+
+[node name="view_point" type="Node3D" parent="." index="7" unique_id=923762411]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.59877884, 0.9006419, 0)
+
+[node name="key_point" type="Node3D" parent="." index="8" unique_id=1003903111]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.59877884, 0.9006419, 0)
+
+[node name="keyhole" type="Node3D" parent="." index="9" unique_id=1727470366]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0052752495, 0.9006419, 0)
+
+[node name="keyhole_inside" type="Node3D" parent="." index="10" unique_id=1003642616]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16531587, 0.88249993, -0.14513636)
+
+[node name="keyhole_outside" type="Node3D" parent="." index="11" unique_id=1519416943]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.10894394, 0.88249993, -0.14513636)

@@ -2,7 +2,7 @@
 
 [sub_resource type="QuadMesh" id="QuadMesh_ims28"]
 
-[node name="Node3D" type="Node3D" unique_id=713582891]
+[node name="BlackjackScreen" type="Node3D" unique_id=713582891]
 
 [node name="SubViewport" type="SubViewport" parent="." unique_id=1221089386]
 

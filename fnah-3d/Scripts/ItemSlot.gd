@@ -7,6 +7,7 @@ enum SlotType { SPAWNER, SINGLE, TRASH, PRINTER, BIGTRASH, PARCEL }
 @export var slot_type: SlotType = SlotType.SINGLE
 @export var default_item: String = ItemDB.NONE # Jaki przedmiot tu leży na starcie?
 
+var printer_saved_name: String = ""
 var current_item: String = ItemDB.NONE
 var trash_capacity: int = 0
 var is_sheet_printed = false
@@ -36,6 +37,8 @@ func _update_visuals() -> void:
 			item_instance.position = Vector3.ZERO
 			item_instance.rotation = Vector3.ZERO # Zeruje rotację pod spawner
 			item_instance.scale = Vector3.ONE
+			if scene == ItemDB.get_item_scene(ItemDB.FILLEDSHEET):
+				item_instance.find_child("Zawartość").text = printer_saved_name
 			add_child(item_instance)
 			
 			# Wyłączamy kolizję samego przedmiotu, bo to SLOT ma swoją własną kolizję do klikania
@@ -151,5 +154,7 @@ func print_sheet( file_name : String):
 			current_item = ItemDB.SHEET
 		else:
 			current_item = ItemDB.FILLEDSHEET
+			printer_saved_name = file_name
+			
 		is_sheet_printed = true
 		_update_visuals()

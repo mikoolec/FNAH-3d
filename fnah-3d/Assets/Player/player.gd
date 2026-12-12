@@ -531,6 +531,9 @@ func enter_panel(panel_node: Node3D) -> void:
 	
 	$CollisionShape3D.disabled = true
 	
+	if hand:
+		hand.visible = false
+	
 	# Zatrzymujemy postać i obracanie głową
 	walk_locked = true
 	camera_locked = true
@@ -555,6 +558,9 @@ func exit_panel() -> void:
 		return
 		
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	
+	if hand:
+			hand.visible = true
 	
 	var tween = create_tween()
 	tween.tween_property(camera, "transform", Transform3D.IDENTITY, 0.5)\

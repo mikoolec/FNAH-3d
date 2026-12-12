@@ -4,3 +4,7 @@
 
 [node name="kartkazapis" unique_id=647041128 instance=ExtResource("1_k8pvc")]
 transform = Transform3D(1, 0, 0, 0, 0.90315557, -0.42931348, 0, 0.42931348, 0.90315557, 0, 0, 0)
+
+[node name="Zawartość" type="Label" parent="." index="2" unique_id=1196230627]
+offset_right = 40.0
+offset_bottom = 23.0
