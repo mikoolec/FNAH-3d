@@ -28,8 +28,12 @@ func _process(delta: float) -> void:
 		kill = true
 		FatigueManager.fatigue = 1.0
 		await get_tree().create_timer(1.0).timeout
-		odtwarzacz.stream = load("res://Assets/Sounds/william-aftons-death.mp3")
-		odtwarzacz.play()
+		play_sound(load("res://Assets/Sounds/william-aftons-death.mp3"), 10, 1 )
+		play_sound(load("res://Assets/Sounds/careless-whisper-randomly-trimmed-part.mp3"), 10, 1 )
+		play_sound(load("res://Assets/Sounds/metal-pipe-clang.mp3"), 3, 1 )
+		play_sound(load("res://Assets/Sounds/michael-jackson-hee-hee.mp3"), 10, 1 )
+		play_sound(load("res://Assets/Sounds/szatanie-moja-dupa.mp3"), 20, 1 )
+		play_sound(load("res://Assets/Sounds/trener-kurwa.mp3"), 3, 1 )
 		await odtwarzacz.finished
 	
 	
@@ -48,3 +52,18 @@ func czy_obrocil_sie_za_bardzo() -> bool:
 	var roznica_w_stopniach: float = rad_to_deg(roznica_w_radianach)
 	
 	return abs(roznica_w_stopniach) > 90.0
+
+
+
+func play_sound(stream: AudioStream, volume_db: float = 0.0, pitch: float = 1.0) -> void:
+	var player := AudioStreamPlayer.new()
+	player.stream = stream
+	player.volume_db = volume_db
+	player.pitch_scale = pitch
+	player.bus = &"SFX" # Opcjonalnie: przypisz odpowiednią szynę audio
+	
+	# Automatyczne usunięcie węzła po zakończeniu dźwięku
+	player.finished.connect(player.queue_free)
+	
+	add_child(player)
+	player.play()
