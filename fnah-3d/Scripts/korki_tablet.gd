@@ -61,6 +61,10 @@ func _ready() -> void:
 			base_left_cable_positions.append(skeleton.get_bone_rest(left_cap_idx).origin)
 		if right_rcap_idx != -1:
 			base_right_cable_positions.append(skeleton.get_bone_rest(right_rcap_idx).origin)
+	
+	print(Engine.get_version_info()["string"])
+	for a in find_children("*", "Area3D", true, false):
+		print(a.get_parent().name, " ", a.global_position)
 
 func _input(event: InputEvent) -> void:
 	# Przerwanie przeciągania przy puszczeniu LPM
