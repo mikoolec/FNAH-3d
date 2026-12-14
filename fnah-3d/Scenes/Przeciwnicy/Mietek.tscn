@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b254743tmcb4h"]
 
-[ext_resource type="Script" uid="uid://baapfbbou6m5v" path="res://Scripts/Przeciwnicy/Mietek.gd" id="1_xeywq"]
+[ext_resource type="Script" uid="uid://gjo5nt4ywjpj" path="res://Scripts/Przeciwnicy/Mietek.gd" id="1_xeywq"]
 
 [node name="Mietek" type="Node3D" unique_id=1209713937]
 script = ExtResource("1_xeywq")

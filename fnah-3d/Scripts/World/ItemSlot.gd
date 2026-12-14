@@ -11,7 +11,7 @@ var printer_saved_name: String = ""
 var current_item: String = ItemDB.NONE
 var trash_capacity: int = 0
 var is_sheet_printed = false
-var paczkomat_origin: GameplayNumbers.paczko_firmy
+var paczkomat_origin: int = 6
 
 @onready var drukarka: StaticBody3D = get_node_or_null("../Drukarka")
 

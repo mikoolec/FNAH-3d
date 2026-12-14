@@ -14,6 +14,7 @@ const TUSZM = "tuszM"
 const TUSZY = "tuszY"
 const TUSZK = "tuszK"
 const SHIT = "shit"
+const COFFEECUP = "kubekkawy"
 
 # Słownik, który łączy tekstowe ID z plikiem sceny .tscn
 # WPISZ TUTAJ SWOJE DOKŁADNE ŚCIEŻKI DO PLIKÓW!
@@ -26,7 +27,8 @@ const ITEM_SCENES = {
 	TUSZM: "res://Scenes/Items/tusz_m.tscn",
 	TUSZY: "res://Scenes/Items/tusz_y.tscn",
 	TUSZK: "res://Scenes/Items/tusz_k.tscn",
-	SHIT: "res://Scenes/Items/shit_item.tscn"
+	SHIT: "res://Scenes/Items/shit_item.tscn",
+	COFFEECUP: "res://Scenes/Items/coffee_cup.tscn"
 }
 
 # Bezpieczna funkcja do pobierania sceny

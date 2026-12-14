@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bqg3q8mv71vkk"]
+
+[ext_resource type="PackedScene" uid="uid://dw7cqysp10n8h" path="res://Assets/blend/items/coffee_cup.blend" id="1_hoo0f"]
+
+[node name="coffee_cup" unique_id=1220570756 instance=ExtResource("1_hoo0f")]
+transform = Transform3D(1, 0, 0, 0, 0.9882712, -0.1527099, 0, 0.1527099, 0.9882712, 0, -0.15071557, 0.014585555)

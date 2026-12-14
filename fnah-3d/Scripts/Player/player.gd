@@ -237,6 +237,10 @@ func _physics_process(delta: float) -> void:
 		speed = SPRINT_SPEED
 	else:
 		speed = WALK_SPEED
+	
+	if Input.is_action_just_pressed("use"):
+		if holding_item == ItemDB.COFFEECUP:
+			print("kawa wjechała")
 
 	# Ruch gracza
 	var input_dir := Input.get_vector("left", "right", "up", "down")

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b68rkowybhb1e"]
 
 [ext_resource type="PackedScene" uid="uid://b86r454m3vmtg" path="res://Assets/blend/model_harcowka.blend" id="1_5ilb7"]
-[ext_resource type="PackedScene" path="res://Scenes/World/chair.tscn" id="2_aykef"]
+[ext_resource type="PackedScene" uid="uid://dae7tktuo73ne" path="res://Scenes/World/chair.tscn" id="2_aykef"]
 [ext_resource type="PackedScene" uid="uid://phicum10035h" path="res://Scenes/Player/player.tscn" id="3_ijxm5"]
 [ext_resource type="PackedScene" uid="uid://cgwa61b5j1p2r" path="res://Scenes/PC/PC.tscn" id="4_ijxm5"]
 [ext_resource type="Script" uid="uid://c41ibo38fw0v1" path="res://Scripts/PC/PC.gd" id="5_oppbp"]
@@ -147,16 +147,16 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.712617, 0.0008390546, -5.6
 [node name="kanapa" parent="." index="14" unique_id=2000616939 instance=ExtResource("7_shit0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.161682, 4.7683716e-07, -0.50823104)
 
-[node name="Seat1" parent="kanapa/Kanapa" parent_id_path=PackedInt32Array(2000616939, 2132088767) index="1" unique_id=312355204 node_paths=PackedStringArray("player")]
+[node name="Seat1" parent="kanapa/Kanapa" parent_id_path=PackedInt32Array(2000616939, 1311480877) index="1" unique_id=312355204 node_paths=PackedStringArray("player")]
 player = NodePath("../../../Player")
 
-[node name="Seat2" parent="kanapa/Kanapa" parent_id_path=PackedInt32Array(2000616939, 2132088767) index="2" unique_id=1076469297 node_paths=PackedStringArray("player")]
+[node name="Seat2" parent="kanapa/Kanapa" parent_id_path=PackedInt32Array(2000616939, 1311480877) index="2" unique_id=1076469297 node_paths=PackedStringArray("player")]
 player = NodePath("../../../Player")
 
-[node name="Seat3" parent="kanapa/Kanapa" parent_id_path=PackedInt32Array(2000616939, 2132088767) index="3" unique_id=2039160215 node_paths=PackedStringArray("player")]
+[node name="Seat3" parent="kanapa/Kanapa" parent_id_path=PackedInt32Array(2000616939, 1311480877) index="3" unique_id=2039160215 node_paths=PackedStringArray("player")]
 player = NodePath("../../../Player")
 
-[node name="Seat4" parent="kanapa/Kanapa" parent_id_path=PackedInt32Array(2000616939, 2132088767) index="4" unique_id=930066509 node_paths=PackedStringArray("player")]
+[node name="Seat4" parent="kanapa/Kanapa" parent_id_path=PackedInt32Array(2000616939, 1311480877) index="4" unique_id=930066509 node_paths=PackedStringArray("player")]
 player = NodePath("../../../Player")
 
 [node name="KitchenTable" parent="." index="15" unique_id=1066404003 instance=ExtResource("11_ewqah")]
@@ -226,7 +226,7 @@ shape = SubResource("ConcavePolygonShape3D_8n43u")
 [node name="printer" parent="Drukarka" index="1" unique_id=20322248 instance=ExtResource("17_qvfyu")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0.18786418, 0)
 
-[node name="Skeleton3D" parent="Drukarka/printer/ArmaturePaper" parent_id_path=PackedInt32Array(20322248, 2055127840) index="0" unique_id=1763443176]
+[node name="Skeleton3D" parent="Drukarka/printer/ArmaturePaper" parent_id_path=PackedInt32Array(20322248, 1268026851) index="0" unique_id=1094624234]
 bones/0/position = Vector3(0, 0, 0)
 
 [node name="StairsTripper" parent="." index="32" unique_id=834129770 instance=ExtResource("18_wtdwr")]
@@ -341,13 +341,13 @@ transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -8.2
 [node name="orlenomat" parent="." index="48" unique_id=647127689 instance=ExtResource("29_ymqv8")]
 transform = Transform3D(1, 0, -1.7484555e-07, 0, 1, 0, 1.7484555e-07, 0, 1, -1.1623702, 0.94167733, 36.96744)
 
-[node name="HarcowkaPodloga" parent="." index="50" unique_id=2093805387]
+[node name="HarcowkaPodloga" parent="." index="50" unique_id=757798694]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0.007663965, 4.7683716e-07, -0.00025987625)
 
-[node name="HarcowkaSciany" parent="." index="52" unique_id=1490398529]
+[node name="HarcowkaSciany" parent="." index="52" unique_id=315674483]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -0.006162405, 0.010752201, -0.0055971146)
 
-[node name="HarcowkaSufit" parent="." index="53" unique_id=92589900]
+[node name="HarcowkaSufit" parent="." index="53" unique_id=728842604]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0.0027632713, 0.0043365955, 0.0028467178)
 
 [node name="CSGBox3D" type="CSGBox3D" parent="HarcowkaSufit" index="0" unique_id=2128251231]
@@ -391,6 +391,10 @@ transform = Transform3D(-1, 0, 8.742277e-08, 0, 1, 0, -8.742277e-08, 0, -1, -7.4
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.240213, -0.5166359, 18.049007)
 slot_type = 0
 default_item = "tuszK"
+
+[node name="BaseSlot2" parent="." index="63" unique_id=1193291434 instance=ExtResource("12_qao3v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.969156, -0.51663566, 18.14306)
+default_item = "kubekkawy"
 
 [editable path="Chair"]
 [editable path="kanapa"]
