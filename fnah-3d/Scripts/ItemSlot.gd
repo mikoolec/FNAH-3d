@@ -63,7 +63,7 @@ func interact(player) -> void:
 				_update_visuals()
 				
 			# Opcja B: Slot jest pusty, gracz trzyma przedmiot -> Odkładamy
-			elif current_item == ItemDB.NONE and player.holding_item != ItemDB.NONE:
+			elif current_item == ItemDB.NONE and player.holding_item == default_item:
 				current_item = player.drop_item()
 				_update_visuals()
 

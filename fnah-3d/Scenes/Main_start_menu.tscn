@@ -4,30 +4,40 @@
 
 [node name="Node2D" type="Node2D" unique_id=1305208110 node_paths=PackedStringArray("diff")]
 script = ExtResource("1_ner77")
-diff = NodePath("Control/VBoxContainer/HSlider")
+diff = NodePath("CanvasLayer/Control/CenterContainer/VBoxContainer/HSlider")
 
-[node name="Control" type="Control" parent="." unique_id=1009641660]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1314589316]
+
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1009641660]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Control" unique_id=1868643950]
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer/Control" unique_id=304907413]
 layout_mode = 1
-offset_right = 96.0
-offset_bottom = 51.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="Button" type="Button" parent="Control/VBoxContainer" unique_id=899850244]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/Control/CenterContainer" unique_id=1868643950]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="CanvasLayer/Control/CenterContainer/VBoxContainer" unique_id=899850244]
 layout_mode = 2
 text = "Start Game"
 
-[node name="HSlider" type="HSlider" parent="Control/VBoxContainer" unique_id=1062908868]
+[node name="HSlider" type="HSlider" parent="CanvasLayer/Control/CenterContainer/VBoxContainer" unique_id=1062908868]
 layout_mode = 2
 size_flags_vertical = 8
 max_value = 1.0
 step = 0.2
 value = 0.6
 
-[connection signal="pressed" from="Control/VBoxContainer/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/CenterContainer/VBoxContainer/Button" to="." method="_on_button_pressed"]

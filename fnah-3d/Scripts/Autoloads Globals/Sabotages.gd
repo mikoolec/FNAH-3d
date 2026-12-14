@@ -76,8 +76,10 @@ func do_korki_work() -> bool:
 	return true
 
 func fix_wifi() -> void:
+	EnemyManager.Wifi_return_tick = EnemyManager.actual_tick
 	HarcWifiBroken = false
 	print("Sabotage - naprawiono wifi")
+	
 
 func force_wifi_fix() -> void:
 	var sources = get_tree().get_nodes_in_group("SabotageSources")
@@ -100,8 +102,10 @@ func off_wifi() -> void:
 
 func fix_korki() -> void:
 	if !KorkiKableBroken and KorkiBroken:
+		EnemyManager.Korki_return_tick = EnemyManager.actual_tick
 		KorkiBroken = false
 		print("Sabotage - naprawiono korki")
+		
 		_set_lights_energy(0.796)
 	else:
 		break_korki()
