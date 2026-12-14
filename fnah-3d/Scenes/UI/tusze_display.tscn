@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dggj0fkfl73bc"]
 
-[ext_resource type="Script" uid="uid://caau7nn3gmnmv" path="res://Scripts/tusze_display.gd" id="1_4rgxk"]
+[ext_resource type="Script" uid="uid://caau7nn3gmnmv" path="res://Scripts/World/tusze_display.gd" id="1_4rgxk"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_plxiu"]
 bg_color = Color(0.39215687, 0.39215687, 0.39215687, 1)
