@@ -51,7 +51,7 @@ func czy_obrocil_sie_za_bardzo() -> bool:
 	var roznica_w_radianach: float = angle_difference(deg_to_rad(kat_poczatkowy), deg_to_rad(aktualny_kat))
 	var roznica_w_stopniach: float = rad_to_deg(roznica_w_radianach)
 	
-	return abs(roznica_w_stopniach) > 90.0
+	return abs(roznica_w_stopniach) > DiffData.Mieciu.degrees
 
 
 

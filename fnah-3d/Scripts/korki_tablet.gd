@@ -94,8 +94,8 @@ func interact_with_element(element: Area3D) -> void:
 	# PIERWSZY KLIK: Wchodzimy w tryb focusu
 	if player and not player.is_using_panel:
 		is_player_focused = true
-		Sabotages.break_korki()
-		Sabotages.break_wifi()
+		#Sabotages.break_korki()
+		#Sabotages.break_wifi()
 		
 		# Wyłączamy główny collider, żeby promień trafiał bezpośrednio w korki/śruby/kable
 		if main_area_collision:

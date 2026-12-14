@@ -3,10 +3,13 @@
 extends Node
 
 # Wszystko co się może zepsućs
+var firsttimekorki: bool = true
 
 var HarcWifiBroken: bool = false
 var KorkiBroken: bool = false
 var KorkiKableBroken: bool = false
+
+var lights:Node3D
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -18,6 +21,8 @@ func _process(delta: float) -> void:
 	pass
 
 func break_korki() -> void:
+	if !KorkiKableBroken and !KorkiBroken:
+		_set_lights_energy(0.05)
 	var sources = get_tree().get_nodes_in_group("SabotageSources")
 	
 	for korki in sources:
@@ -94,8 +99,43 @@ func off_wifi() -> void:
 	print("Sabotage - zgaszono wifi")
 
 func fix_korki() -> void:
-	if !KorkiKableBroken:
+	if !KorkiKableBroken and KorkiBroken:
 		KorkiBroken = false
 		print("Sabotage - naprawiono korki")
+		_set_lights_energy(0.796)
 	else:
 		break_korki()
+
+
+func set_paths():
+	lights = $"../model_harcowka/MainL"
+
+
+var _light_tween: Tween
+
+func _set_lights_energy(new_energy: float) -> void:
+	if(!firsttimekorki):
+		if _light_tween and _light_tween.is_valid():
+			_light_tween.kill()
+		
+		# Pobieramy aktualną jasność z pierwszego światła jako punkt startowy
+		var start_energy: float = 0.0
+		for child in lights.get_children():
+			if child is OmniLight3D:
+				start_energy = child.light_energy
+				break
+		
+		_light_tween = create_tween() # domyślnie jest sekwencyjny (krok po kroku)
+		
+		# Krok 1: 3 sekundy w dół do 0.0
+		_light_tween.tween_method(_apply_energy_to_all, start_energy, 0.0, 3.0)
+		
+		# Krok 2: 2 sekundy w górę do new_energy (ruszy DOPIERO po zakończeniu Kroku 1)
+		_light_tween.tween_method(_apply_energy_to_all, 0.0, new_energy, 2.0)
+	else:
+		firsttimekorki = false
+
+func _apply_energy_to_all(val: float) -> void:
+	for child in lights.get_children():
+		if child is OmniLight3D:
+			child.light_energy = val

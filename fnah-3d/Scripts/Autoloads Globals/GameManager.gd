@@ -3,6 +3,8 @@ extends Node
 ## Trzyma stan gry: numer nocy, zegar, wymagane wydruki oraz warunki wygranej i przegranej.
 ## Inne skrypty tylko czytaja ten stan albo podpinaja sie pod sygnaly.
 
+var tymczas_num = 0
+
 enum GameState { NONE, PLAYING, NIGHT_WON, GAME_WON, LOST }
 enum LoseReason { CAUGHT, TIME_UP, ASLEEP }
 
@@ -65,10 +67,15 @@ func _process(delta: float) -> void:
 # =========================================================================
 
 func start_game() -> void:
-	start_night(1)
+	# BARDZO tymczasowe rozwiązanie bo nie mogłem znaleźć co odpala grę
+	tymczas_num += 1
+	if tymczas_num == 2:
+		start_night(1)
 
 
 func start_night(night: int) -> void:
+	EnemyManager.start_real()
+	Sabotages.set_paths()
 	current_night = clampi(night, 1, NIGHTS.size())
 	elapsed_seconds = 0.0
 	night_progress = 0.0
