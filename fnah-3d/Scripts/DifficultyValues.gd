@@ -90,4 +90,4 @@ func calc_diff_setup(difficulty) -> void:
 	WiFi._oblicz(difficulty)
 	Power._oblicz(difficulty)
 	Ink._oblicz(difficulty)
-	Difficulty = difficulty*5
+	Difficulty = difficulty*4

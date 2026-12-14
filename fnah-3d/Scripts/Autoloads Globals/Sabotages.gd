@@ -134,7 +134,7 @@ func _set_lights_energy(new_energy: float) -> void:
 		_light_tween = create_tween() # domyślnie jest sekwencyjny (krok po kroku)
 		
 		# Krok 1: 3 sekundy w dół do 0.0
-		_light_tween.tween_method(_apply_energy_to_all, start_energy, 0.0, 3.0)
+		_light_tween.tween_method(_apply_energy_to_all, start_energy, 0.0, 1.0)
 		
 		# Krok 2: 2 sekundy w górę do new_energy (ruszy DOPIERO po zakończeniu Kroku 1)
 		_light_tween.tween_method(_apply_energy_to_all, 0.0, new_energy, 2.0)
