@@ -68,6 +68,7 @@ sky_material = SubResource("ProceduralSkyMaterial_x4d3l")
 [sub_resource type="Environment" id="Environment_coq7e"]
 background_mode = 2
 sky = SubResource("Sky_ip1yl")
+sdfgi_enabled = true
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_pr21s"]
 size = Vector3(1.107666, 13.077423, 1)
@@ -100,6 +101,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.597381, -0.24343824, 21.07
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." index="4" unique_id=653292237]
 transform = Transform3D(-0.6340694, 0.5552442, -0.5382006, 0, 0.6960005, 0.7180413, 0.77327615, 0.455288, -0.4413126, 12.631382, 1.9368281, 2.0514464)
+shadow_enabled = true
 
 [node name="PC" type="StaticBody3D" parent="." index="5" unique_id=221058516]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 9.106892, 0.875, -2)
@@ -347,6 +349,30 @@ transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, -0.006162405, 0.0107522
 
 [node name="HarcowkaSufit" parent="." index="53" unique_id=728842604]
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0.0027632713, 0.0043365955, 0.0028467178)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="HarcowkaSufit" index="0" unique_id=2128251231]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.291943, 2.6804802, 6.0253487)
+size = Vector3(5.9941406, 1, 9.457031)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="HarcowkaSufit" index="1" unique_id=456058951]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42485398, 2.6804802, 0.3072726)
+size = Vector3(9.427734, 1, 2.2250977)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="HarcowkaSufit" index="2" unique_id=842285479]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.9560375, 2.6804802, 4.4662695)
+size = Vector3(10.084961, 1, 10.543091)
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="HarcowkaSufit" index="3" unique_id=572065666]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.967789, 2.6804802, 3.1458564)
+size = Vector3(10.084961, 1, 6.439026)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="HarcowkaSufit" index="4" unique_id=775162184]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.628509, 2.6804802, -4.0844746)
+size = Vector3(13.922241, 1, 6.6657715)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="HarcowkaSufit" index="5" unique_id=839003647]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2149973, 2.6804802, 3.6051502)
+size = Vector3(5.9941406, 1, 8.98877)
 
 [node name="gambling machine" parent="." index="56" unique_id=1973243283 node_paths=PackedStringArray("player") instance=ExtResource("30_u38um")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.039186, -0.51332355, 17.381332)

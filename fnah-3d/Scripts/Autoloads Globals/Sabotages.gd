@@ -40,6 +40,8 @@ func break_korki() -> void:
 			korki.break_breakers()
 
 func off_korki() -> void:
+	if not KorkiBroken:
+		_set_lights_energy(0.05)
 	KorkiBroken = true
 	#print("Sabotage - zgaszono korki")
 
