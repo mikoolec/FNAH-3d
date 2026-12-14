@@ -9,9 +9,9 @@ var kartkaIn:bool = false
 var kartkaSave:bool = false
 
 var animki: Array[String] = [ "PourC", "PourM", "PourY", "PourK" ]
-var tusze:Array[int] = [50, 50, 50, 50]
+var tusze:Array[int] = [clamp(randi()%20+DiffData.Ink.start_ink-10,0,100), clamp(randi()%20+DiffData.Ink.start_ink-10,0,100), clamp(randi()%20+DiffData.Ink.start_ink-10,0,100), clamp(randi()%20+DiffData.Ink.start_ink-10,0,100)]
 enum kolory { CYAN, MAGENTA, YELLOW, KEY }
-
+var a = randi()
 var pouring: bool = false
 
 # Called when the node enters the scene tree for the first time.
@@ -31,7 +31,7 @@ func _process(delta: float) -> void:
 		anim_player.play("Use")
 		
 		for i in range(4):
-			tusze[i] -= randi_range(5, 20)
+			tusze[i] -= randi_range(DiffData.Ink.use_ink-5, DiffData.Ink.use_ink+5)
 			if tusze[i] < 0: tusze[i] = 0
 			print("%d" % tusze[i])
 
