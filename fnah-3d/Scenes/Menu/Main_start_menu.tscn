@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://byjolal78tkl6"]
 
-[ext_resource type="Script" uid="uid://c303dfswp41ih" path="res://Scripts/main_start_menu.gd" id="1_ner77"]
+[ext_resource type="Script" uid="uid://c303dfswp41ih" path="res://Scripts/Menu/main_start_menu.gd" id="1_ner77"]
 
 [node name="Node2D" type="Node2D" unique_id=1305208110 node_paths=PackedStringArray("diff")]
 script = ExtResource("1_ner77")

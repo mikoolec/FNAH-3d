@@ -20,4 +20,4 @@ func _on_button_pressed() -> void:
 	print("difficulty is ", diff.value*4, " out of 0-4")
 	print("dla mietka min czas to ", DiffData.Mieciu.time_min)
 	GameManager.start_game()
-	get_tree().change_scene_to_file("res://Scenes/model_harcowka.tscn")
+	get_tree().change_scene_to_file("res://Scenes/World/model_harcowka.tscn")
