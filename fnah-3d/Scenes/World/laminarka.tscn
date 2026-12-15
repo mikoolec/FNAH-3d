@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://b5lyjex1lwlts"]
+
+[ext_resource type="PackedScene" uid="uid://bj2b4cadf5q0" path="res://Assets/blend/Laminarka.blend" id="1_twk78"]
+[ext_resource type="Material" uid="uid://0hofbbklvr40" path="res://Assets/Resources/laminate_material.tres" id="2_38kmq"]
+
+[node name="Laminarka" unique_id=2088441538 instance=ExtResource("1_twk78")]
+
+[node name="Cube_003" parent="Armature/Skeleton3D" parent_id_path=PackedInt32Array(2047575186) index="0" unique_id=1147923835]
+material_override = ExtResource("2_38kmq")

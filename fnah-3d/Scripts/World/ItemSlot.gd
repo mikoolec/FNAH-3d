@@ -12,6 +12,10 @@ var trash_capacity: int = 0
 var is_sheet_printed = false
 var paczkomat_origin: int = 6
 
+var laminate_in: bool = false
+var laminator_usage: int = 0
+var laminator_broken: bool = false
+
 @onready var drukarka: StaticBody3D = get_node_or_null("../Drukarka")
 
 
@@ -140,14 +144,33 @@ func interact(player) -> void:
 				if ( paczkomat_origin != GameplayNumbers.paczko_firmy.NONE ):
 					GameplayNumbers.close_paczkomat(paczkomat_origin)
 				call_deferred("queue_free")
+		
+		ItemDB.SlotType.LAMINATOR:
+			if ( player.holding_item == ItemDB.KNIFE and laminator_broken ):
+				laminator_broken = false
+			if ( player.holding_item == ItemDB.LAMINATE and !laminator_broken and !laminate_in ):
+				laminate_in = true
+				$"../LaminarkaModel/AnimationPlayer".play("LoadLaminate")
+				var destroyed_item = player.drop_item()
+				_handle_failsafe(destroyed_item)
+			if ( player.holding_item == ItemDB.FILLEDSHEET ):
+				printer_saved_name = player.helditeminfo
+				laminate_in = false
+				laminator_usage += 1
+				if laminator_usage > DiffData.RequiredMaterials.laminator_breaks:
+					laminator_broken = true
+				var destroyed_item = player.drop_item()
+				_handle_failsafe(destroyed_item)
 
 # Failsafe: szuka w całej grze slotu typu SINGLE, który zgubił ten przedmiot i go respi
 func _handle_failsafe(item_id: String) -> void:
 	# Przeszukujemy całe drzewo gry w poszukiwaniu innych slotów
+	print("--- FAILSAFE START dla: [", item_id, "] ---")
 	var all_slots = get_tree().get_nodes_in_group("slots")
 	for slot in all_slots:
 		if slot.slot_type == ItemDB.SlotType.SINGLE and slot.default_item == item_id:
 			if slot.current_item == ItemDB.NONE: # Respi się tylko jeśli nie wrócił na miejsce
+				print(">>> SUKCES! Resp w: ", slot.get_path())
 				slot.current_item = item_id
 				slot._update_visuals()
 				break

@@ -152,7 +152,8 @@ func _physics_process(delta: float) -> void:
 		var is_machine_slot = is_slot and ("slot_type" in target) and (
 			target.slot_type == ItemDB.SlotType.PRINTER or 
 			target.slot_type == ItemDB.SlotType.TRASH or 
-			target.slot_type == ItemDB.SlotType.BIGTRASH
+			target.slot_type == ItemDB.SlotType.BIGTRASH or
+			target.slot_type == ItemDB.SlotType.LAMINATOR
 		)
 
 		# =========================================================================

@@ -32,6 +32,7 @@
 [ext_resource type="PackedScene" uid="uid://gljn8olioo66" path="res://Scenes/World/gambling_machine.tscn" id="30_u38um"]
 [ext_resource type="PackedScene" uid="uid://dtxxw5v3cc26i" path="res://Scenes/Automaty_paczkowe/pocztapolskomat.tscn" id="31_cuka7"]
 [ext_resource type="PackedScene" uid="uid://dnfwhh04qluj1" path="res://Scenes/Automaty_paczkowe/allegromat.tscn" id="32_a7vxs"]
+[ext_resource type="PackedScene" uid="uid://b5lyjex1lwlts" path="res://Scenes/World/laminarka.tscn" id="33_7w3py"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_oppbp"]
 size = Vector3(0.903183, 1.6994629, 1.2485352)
@@ -81,6 +82,9 @@ size = Vector3(0.49993896, 0.46887207, 0.7601929)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_a847e"]
 size = Vector3(0.4935913, 0.64367676, 0.5637207)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7w3py"]
+size = Vector3(0.90862656, 0.28112793, 1.3476563)
 
 [node name="model_harcowka" unique_id=1638579005 instance=ExtResource("1_5ilb7")]
 
@@ -387,14 +391,33 @@ transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -4.0
 [node name="allegromat" parent="." index="61" unique_id=705060002 instance=ExtResource("32_a7vxs")]
 transform = Transform3D(-1, 0, 8.742277e-08, 0, 1, 0, -8.742277e-08, 0, -1, -7.4038734, 0.874786, 39.411602)
 
-[node name="BaseSlot" parent="." index="62" unique_id=818314197 instance=ExtResource("12_qao3v")]
+[node name="tuszeKwejscie" parent="." index="62" unique_id=818314197 instance=ExtResource("12_qao3v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.240213, -0.5166359, 18.049007)
 slot_type = 0
 default_item = "tuszK"
 
-[node name="BaseSlot2" parent="." index="63" unique_id=1193291434 instance=ExtResource("12_qao3v")]
+[node name="kawka" parent="." index="63" unique_id=1193291434 instance=ExtResource("12_qao3v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.969156, -0.51663566, 18.14306)
 default_item = "kubekkawy"
+
+[node name="LaminarkaModel" parent="." index="64" unique_id=2088441538 instance=ExtResource("33_7w3py")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.923922, -0.5166364, 21.232306)
+
+[node name="lamiant" parent="." index="65" unique_id=1640354948 instance=ExtResource("12_qao3v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.078205, -0.5166354, 24.974318)
+default_item = "laminat"
+
+[node name="laminarka" parent="." index="66" unique_id=1377367959 instance=ExtResource("12_qao3v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.864268, 0.13394618, 21.235548)
+slot_type = 6
+
+[node name="CollisionShape3D" parent="laminarka" index="0" unique_id=1643366966]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.028860092, 0.24318516, -0.00048828125)
+shape = SubResource("BoxShape3D_7w3py")
+
+[node name="BaseSlot" parent="." index="67" unique_id=485137918 instance=ExtResource("12_qao3v")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.641738, -0.5166359, 23.614508)
+default_item = "nusz"
 
 [editable path="Chair"]
 [editable path="kanapa"]
@@ -411,3 +434,4 @@ default_item = "kubekkawy"
 [editable path="SlotTuszM"]
 [editable path="SlotTuszY"]
 [editable path="SlotTuszK"]
+[editable path="laminarka"]

@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://d2cotoxeamygs"]
+
+[ext_resource type="PackedScene" uid="uid://ytdu710nqkfc" path="res://Assets/blend/items/laminat.blend" id="1_ubvnf"]
+[ext_resource type="Material" uid="uid://0hofbbklvr40" path="res://Assets/Resources/laminate_material.tres" id="2_4liev"]
+
+[node name="laminat" unique_id=1553759831 instance=ExtResource("1_ubvnf")]
+transform = Transform3D(1, 0, 0, 0, 0.95527834, -0.29570803, 0, 0.29570803, 0.95527834, 0, 0, 0)
+
+[node name="Cube" parent="." index="0" unique_id=607981802]
+surface_material_override/0 = ExtResource("2_4liev")

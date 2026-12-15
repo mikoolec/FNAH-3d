@@ -85,12 +85,21 @@ class CoffeeData:
 		fatigue_start = lerp(_fatigue_start_easy, _fatigue_start_hard, t)
 		fatigue_fall_asleep = roundi(lerp(_fatigue_fall_asleep_easy, _fatigue_fall_asleep_hard, t))
 
+class RequiredMaterialsData:
+	@export var _laminator_breaks_easy: int = 10
+	@export var _laminator_breaks_hard: int = 3
+	
+	var laminator_breaks: int
+	
+	func oblicz(t:float):
+		laminator_breaks = roundi(lerp(_laminator_breaks_easy, _laminator_breaks_hard, t))
 
 var Mieciu: MieciuData = MieciuData.new()
 var WiFi: WiFiData = WiFiData.new()
 var Power: PowerData = PowerData.new()
 var Ink: InkData = InkData.new()
 var Coffee: CoffeeData = CoffeeData.new()
+var RequiredMaterials: RequiredMaterialsData = RequiredMaterialsData.new()
 var Difficulty: int
 
 # Called when the node enters the scene tree for the first time.
@@ -109,4 +118,5 @@ func calc_diff_setup(diff) -> void:
 	Power._oblicz(diff)
 	Ink._oblicz(diff)
 	Coffee.oblicz(diff)
+	RequiredMaterials.oblicz(diff)
 	Difficulty = diff*4

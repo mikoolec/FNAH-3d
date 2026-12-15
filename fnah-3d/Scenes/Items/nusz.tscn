@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cw877juumneir"]
+
+[ext_resource type="PackedScene" uid="uid://rsmyvp40d22v" path="res://Assets/blend/items/nusz.blend" id="1_6dmbh"]
+
+[node name="nusz" unique_id=572853864 instance=ExtResource("1_6dmbh")]
+transform = Transform3D(0.4829629, -0.86602557, 0.12940939, 0.25881898, 9.178644e-08, -0.9659259, 0.83651626, 0.5000001, 0.2241438, 0.10381496, 0, 0)
