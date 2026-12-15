@@ -23,6 +23,10 @@ func _process(delta: float) -> void:
 func connect_to_net(wifi_name: String) -> void:
 	if WifiDatabase.networks.has(wifi_name):
 		var net_data = WifiDatabase.networks[wifi_name]
+		
+		if not net_data["is_available"]:
+			return
+		
 		current_wifi_name = wifi_name
 		if(net_data["speed_multiplier"] != 0.0):
 			current_speed_multiplier = net_data["speed_multiplier"]

@@ -65,6 +65,13 @@ var user_password: String = ""        # puste = brak hasła (pole hasła niewido
 var power_layer: PowerLayer
 var update_manager: UpdateManager
 
+# --- Bateria laptopa ---
+@export var battery_runtime: float = 20.0       # ile sekund działa na pełnej baterii bez prądu
+@export var battery_charge_time: float = 60.0    # ile sekund ładuje się od 0 do 100% (gdy jest prąd)
+var battery: float = 1.0                         # 0.0 - 1.0
+var battery_icon: BatteryIcon
+var _session: int = 0    # zwiększane przy nagłym wyłączeniu - unieważnia trwające sekwencje (boot, update...)
+
 # --- Okna i menu ---
 var cmd_app: CmdApp
 var cmd_window: DraggablePanelContainer
@@ -86,6 +93,7 @@ func _ready() -> void:
 	_setup_printer_skin()
 	_setup_browser_skin()
 	_setup_taskbar()
+	_setup_battery()
 	_setup_power()
 
 	var timer = Timer.new()
@@ -98,8 +106,9 @@ func _ready() -> void:
 	GameManager.start_game()
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	zegar.text = czas
+	_update_battery(delta)
 
 
 func _on_time_changed(t: String) -> void:
@@ -398,6 +407,48 @@ func _close_menus() -> void:
 		else:
 			c.hide()
 
+# =========================================================================
+# BATERIA LAPTOPA
+# =========================================================================
+
+func _setup_battery() -> void:
+	var grid := taskbar.get_node("GridContainer") as GridContainer
+	battery_icon = BatteryIcon.new()
+	grid.columns = 3
+	grid.add_child(battery_icon)
+	grid.move_child(battery_icon, 0)   # bateria | wifi | zegar
+
+
+func _update_battery(delta: float) -> void:
+	var has_power := Sabotages.do_korki_work()
+	if has_power:
+		battery = minf(battery + delta / maxf(battery_charge_time, 0.01), 1.0)
+	elif power_state != PowerState.OFF:   # wyłączony laptop nie zużywa baterii
+		battery = maxf(battery - delta / maxf(battery_runtime, 0.01), 0.0)
+		if battery <= 0.0:
+			_battery_died()
+	if battery_icon:
+		battery_icon.level = battery
+		battery_icon.charging = has_power and battery < 1.0
+		battery_icon.tooltip_text = "Bateria: %d%%%s" % [int(battery * 100.0), " (ładowanie)" if battery_icon.charging else ""]
+
+
+# Można włączyć, jeśli jest prąd albo coś w baterii
+func _can_run() -> bool:
+	return battery > 0.0 or Sabotages.do_korki_work()
+
+
+# Rozładowana bateria = twarde wyłączenie (bez zamykania systemu)
+func _battery_died() -> void:
+	if power_state == PowerState.OFF:
+		return
+	_session += 1
+	power_state = PowerState.OFF
+	_close_menus()
+	get_viewport().gui_release_focus()
+	_close_all_apps()
+	_set_cursor_visible(false)
+	power_layer.show_black()
 
 # =========================================================================
 # ZASILANIE: włączanie, logowanie, uśpienie, zamykanie, restart
@@ -446,12 +497,20 @@ func _run_boot() -> void:
 	if power_state != PowerState.OFF and power_state != PowerState.SHUTTING_DOWN \
 		and power_state != PowerState.UPDATING:
 		return
+	if not _can_run():
+		power_state = PowerState.OFF
+		power_layer.show_black()
+		_set_cursor_visible(false)
+		return
+	var s := _session
 	power_state = PowerState.BOOTING
 	_set_cursor_visible(false)
 	power_layer.show_black()
 	await get_tree().create_timer(BOOT_BLACK_TIME).timeout
+	if s != _session: return
 	power_layer.show_boot()
 	await get_tree().create_timer(BOOT_TIME).timeout
+	if s != _session: return
 	power_state = PowerState.LOGIN
 	power_layer.show_login(user_password != "")
 	_set_cursor_visible(true)
@@ -463,13 +522,14 @@ func _on_login_pressed(password: String) -> void:
 	if user_password != "" and password != user_password:
 		power_layer.show_login_error("Hasło jest nieprawidłowe. Spróbuj ponownie.")
 		return
+	var s := _session
 	power_state = PowerState.LOGGING_IN
 	_set_cursor_visible(false)
 	get_viewport().gui_release_focus()
 	power_layer.show_status("Witaj")
 	await get_tree().create_timer(WELCOME_TIME).timeout
+	if s != _session: return
 	_enter_desktop()
-
 
 func _enter_desktop() -> void:
 	power_state = PowerState.DESKTOP
@@ -482,29 +542,32 @@ func _go_sleep() -> void:
 	power_layer.show_black()
 	_set_cursor_visible(false)
 
-
 func _wake_up() -> void:
 	if power_state != PowerState.SLEEPING:
 		return
+	var s := _session
 	power_state = PowerState.WAKING
 	power_layer.show_wake()
 	await get_tree().create_timer(WAKE_TIME).timeout
+	if s != _session: return
 	_enter_desktop()   # bez logowania
 
 
 func _shutdown(restart: bool) -> void:
+	var s := _session
 	power_state = PowerState.SHUTTING_DOWN
 	_set_cursor_visible(false)
 	_close_all_apps()
 	power_layer.show_status("Uruchamianie ponownie" if restart else "Zamykanie systemu")
 	await get_tree().create_timer(SHUTDOWN_TIME).timeout
+	if s != _session: return
 	power_layer.show_black()
 	if restart:
 		await get_tree().create_timer(RESTART_PAUSE).timeout
+		if s != _session: return
 		_run_boot()
 	else:
 		power_state = PowerState.OFF
-
 
 func _close_all_apps() -> void:
 	for id in AppRegistry.all_ids():
@@ -540,6 +603,7 @@ func _on_forced_update_due(count: int) -> void:
 func force_update(count: int) -> void:
 	if not is_system_running():
 		return
+	var s := _session
 	power_state = PowerState.UPDATING
 	_close_menus()
 	get_viewport().gui_release_focus()
@@ -547,18 +611,20 @@ func force_update(count: int) -> void:
 	_set_cursor_visible(false)
 	power_layer.show_black()
 	await get_tree().create_timer(FORCED_BLACK_TIME).timeout
+	if s != _session: return
 	power_layer.show_update()
-	await _run_update_screen(maxf(float(count), 1.0) * UpdateManager.FORCED_TIME_PER_UPDATE)
+	await _run_update_screen(maxf(float(count), 1.0) * UpdateManager.FORCED_TIME_PER_UPDATE, s)
+	if s != _session: return
 	update_manager.complete_forced()
 	power_layer.show_black()
 	await get_tree().create_timer(UPDATE_END_PAUSE).timeout
+	if s != _session: return
 	_run_boot()
 
 
-# Postęp skacze nieregularnie, jak w prawdziwym Windowsie; całość trwa ok. total_time
-func _run_update_screen(total_time: float) -> void:
+func _run_update_screen(total_time: float, s: int) -> void:
 	var p := 0.0
-	while p < 100.0:
+	while p < 100.0 and s == _session:
 		var step := randf_range(1.0, 6.0)
 		p = minf(p + step, 100.0)
 		power_layer.set_update_progress(int(p))

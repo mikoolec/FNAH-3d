@@ -23,6 +23,8 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	WifiDatabase.networks["Drukarka"]["is_available"] = Sabotages.do_korki_work()
+	
 	if kartkaIn and !kartkaSave:
 		kartkaSave = true
 		anim_player.play("Load")
