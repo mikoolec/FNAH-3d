@@ -5,7 +5,7 @@ extends Node
 signal fatigue_changed(value: float)
 
 # --- Ustawienia (do tuningu) ---
-const FATIGUE_PER_SECOND: float = 1.0 / 240.0  # 4 min do zaśnięcia bez kawy
+var FATIGUE_PER_SECOND: float = 1.0 / 240.0  # 4 min do zaśnięcia bez kawy
 const DARKEN_START: float = 0.25               # od tego zmęczenia zaczyna się ściemnianie
 const DARKEN_SMOOTH: float = 1.5               # szybkość wygładzania ściemniania
 const FALL_START: float = 0.4                  # od tego zmęczenia zaczynają się upadki
@@ -43,11 +43,12 @@ func _on_night_started(_night: int) -> void:
 
 
 func reset() -> void:
-	fatigue = 0.0
+	fatigue = DiffData.Coffee.fatigue_start
 	_overlay_alpha = 0.0
 	_fall_cooldown = 0.0
 	_asleep = false
 	_overlay.modulate.a = 0.0
+	FATIGUE_PER_SECOND = 1/(60*DiffData.Coffee.fatigue_fall_asleep)
 	fatigue_changed.emit(fatigue)
 
 
@@ -78,14 +79,14 @@ func _process(delta: float) -> void:
 		_fall_asleep()
 
 
-func _unhandled_input(event: InputEvent) -> void:
-	# TESTOWY klawisz - do usunięcia, gdy będzie prawdziwy system picia kawy
-	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_K:
-		drink_coffee()
+#func _unhandled_input(event: InputEvent) -> void:
+#	# TESTOWY klawisz - do usunięcia, gdy będzie prawdziwy system picia kawy
+#	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_K:
+#		drink_coffee()
 
 
 ## Wywołaj z przyszłego systemu picia kawy (opcjonalnie z własną mocą).
-func drink_coffee(strength: float = COFFEE_STRENGTH) -> void:
+func drink_coffee(strength: float) -> void:
 	if _asleep:
 		return
 	fatigue = maxf(fatigue - strength, 0.0)

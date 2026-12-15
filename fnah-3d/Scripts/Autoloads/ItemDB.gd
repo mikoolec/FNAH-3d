@@ -31,6 +31,9 @@ const ITEM_SCENES = {
 	COFFEECUP: "res://Scenes/Items/coffee_cup.tscn"
 }
 
+enum SlotType { SPAWNER, SINGLE, TRASH, PRINTER, BIGTRASH, PARCEL }
+
+
 # Bezpieczna funkcja do pobierania sceny
 func get_item_scene(item_id: String) -> PackedScene:
 	if ITEM_SCENES.has(item_id):

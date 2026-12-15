@@ -2,9 +2,8 @@
 extends Area3D # Możesz też użyć StaticBody3D, jeśli wolisz
 
 # Typy slotów do wyboru w edytorze
-enum SlotType { SPAWNER, SINGLE, TRASH, PRINTER, BIGTRASH, PARCEL }
 
-@export var slot_type: SlotType = SlotType.SINGLE
+@export var slot_type: ItemDB.SlotType = ItemDB.SlotType.SINGLE
 @export var default_item: String = ItemDB.NONE # Jaki przedmiot tu leży na starcie?
 
 var printer_saved_name: String = ""
@@ -19,7 +18,8 @@ var paczkomat_origin: int = 6
 func _ready() -> void:
 	current_item = default_item
 	_update_visuals()
-	if slot_type == SlotType.PARCEL:
+	add_to_group("slots")
+	if slot_type == ItemDB.SlotType.PARCEL:
 		print("urodziłem się w paczkomacie")
 
 func _update_visuals() -> void:
@@ -30,7 +30,7 @@ func _update_visuals() -> void:
 			child.queue_free()
 	
 	# Jeśli w slocie coś leży, tworzymy tego model
-	if ( current_item != ItemDB.NONE ) && ( slot_type != SlotType.TRASH ):
+	if ( current_item != ItemDB.NONE ) && ( slot_type != ItemDB.SlotType.TRASH ):
 		var scene = ItemDB.get_item_scene(current_item)
 		if scene:
 			var item_instance = scene.instantiate()
@@ -44,18 +44,18 @@ func _update_visuals() -> void:
 			# Wyłączamy kolizję samego przedmiotu, bo to SLOT ma swoją własną kolizję do klikania
 			if item_instance.has_node("CollisionShape3D"):
 				item_instance.get_node("CollisionShape3D").disabled = true
-	elif slot_type == SlotType.TRASH:
+	elif slot_type == ItemDB.SlotType.TRASH:
 		var filler = $"../TrashFiller"
 		filler.scale.y = (float(trash_capacity)/10)
 # Główna funkcja interakcji wywoływana przez gracz_process
 func interact(player) -> void:
 	match slot_type:
-		SlotType.SPAWNER:
+		ItemDB.SlotType.SPAWNER:
 			# Gracz ma wolną rękę i spawner coś oferuje
 			if player.holding_item == ItemDB.NONE and current_item != ItemDB.NONE:
 				player.collect_item(current_item)
 				
-		SlotType.SINGLE:
+		ItemDB.SlotType.SINGLE:
 			# Opcja A: Slot ma przedmiot, gracz ma wolną rękę -> Podnosimy
 			if current_item != ItemDB.NONE and player.holding_item == ItemDB.NONE:
 				player.collect_item(current_item)
@@ -67,7 +67,7 @@ func interact(player) -> void:
 				current_item = player.drop_item()
 				_update_visuals()
 
-		SlotType.TRASH:
+		ItemDB.SlotType.TRASH:
 			# Jeśli gracz coś trzyma, śmietnik to zabiera i bezpowrotnie niszczy
 			if ( player.holding_item != ItemDB.NONE ) && ( player.holding_item != ItemDB.TRASHBAG ) :
 				if trash_capacity <= 10:
@@ -85,7 +85,7 @@ func interact(player) -> void:
 				trash_capacity = 0
 			_update_visuals()
 		
-		SlotType.BIGTRASH:
+		ItemDB.SlotType.BIGTRASH:
 			if ( player.holding_item != ItemDB.NONE ):
 				var destroyed_item = player.drop_item()
 				_handle_failsafe(destroyed_item)
@@ -93,7 +93,7 @@ func interact(player) -> void:
 				bigtrash.play("Throw")
 				
 			
-		SlotType.PRINTER:
+		ItemDB.SlotType.PRINTER:
 			if ( player.holding_item == ItemDB.NONE and is_sheet_printed ):
 				player.collect_item(current_item)
 				current_item = ItemDB.NONE
@@ -129,7 +129,7 @@ func interact(player) -> void:
 			
 			_update_visuals()
 		
-		SlotType.PARCEL:
+		ItemDB.SlotType.PARCEL:
 			if ( player.holding_item == ItemDB.NONE ):
 				player.collect_item(current_item)
 				current_item = ItemDB.NONE
@@ -142,14 +142,14 @@ func _handle_failsafe(item_id: String) -> void:
 	# Przeszukujemy całe drzewo gry w poszukiwaniu innych slotów
 	var all_slots = get_tree().get_nodes_in_group("slots")
 	for slot in all_slots:
-		if slot.slot_type == SlotType.SINGLE and slot.default_item == item_id:
+		if slot.slot_type == ItemDB.SlotType.SINGLE and slot.default_item == item_id:
 			if slot.current_item == ItemDB.NONE: # Respi się tylko jeśli nie wrócił na miejsce
 				slot.current_item = item_id
 				slot._update_visuals()
 				break
 
 func print_sheet( file_name : String):
-	if slot_type == SlotType.PRINTER:
+	if slot_type == ItemDB.SlotType.PRINTER:
 		if( file_name == "blank" ):
 			current_item = ItemDB.SHEET
 		else:

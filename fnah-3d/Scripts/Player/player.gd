@@ -29,6 +29,10 @@ var camera_locked:bool = false
 var is_using_computer = false
 var player_climbing = false
 
+var interact_hold_time: float = 0.0
+var is_holding_interact: bool = false
+
+
 @onready var head = $Head
 @onready var camera_roll = $Head/CameraRoll
 @onready var camera = $Head/CameraRoll/Camera3D
@@ -137,16 +141,16 @@ func _physics_process(delta: float) -> void:
 
 		# Przedmioty podnoszone/obsługiwane pod RMB
 		var is_pickup_item = is_slot and ("slot_type" in target) and (
-			target.slot_type == target.SlotType.SINGLE or 
-			target.slot_type == target.SlotType.PARCEL or 
-			target.slot_type == target.SlotType.SPAWNER
+			target.slot_type == ItemDB.SlotType.SINGLE or 
+			target.slot_type == ItemDB.SlotType.PARCEL or 
+			target.slot_type == ItemDB.SlotType.SPAWNER
 		)
 
 		# Stacje i urządzenia slotowe działające pod LMB (Drukarka, Śmietniki)
 		var is_machine_slot = is_slot and ("slot_type" in target) and (
-			target.slot_type == target.SlotType.PRINTER or 
-			target.slot_type == target.SlotType.TRASH or 
-			target.slot_type == target.SlotType.BIGTRASH
+			target.slot_type == ItemDB.SlotType.PRINTER or 
+			target.slot_type == ItemDB.SlotType.TRASH or 
+			target.slot_type == ItemDB.SlotType.BIGTRASH
 		)
 
 		# =========================================================================
@@ -165,6 +169,33 @@ func _physics_process(delta: float) -> void:
 						target.interact(self) # Przekazuje gracza do śmietnika / drukarki
 					else:
 						target.interact()
+		# ==============
+		# użycie przedmiotu na sobie
+		# ==============
+		elif not is_valid_target:
+			if Input.is_action_just_pressed("interact"):
+				is_holding_interact = true
+				interact_hold_time = 0.0
+			
+			if is_holding_interact and Input.is_action_pressed("interact"):
+				interact_hold_time += delta
+				
+				# Przykład: akcja po przytrzymaniu przez 1.5 sekundy
+				if interact_hold_time >= 0.5:
+					if holding_item == ItemDB.COFFEECUP:
+						_handle_item_failsafe(holding_item)
+						holding_item = ItemDB.NONE
+						drop_item()
+						FatigueManager.drink_coffee(DiffData.Coffee.coffee_replenish)
+					is_holding_interact = false # Blokuje wielokrotne odpalenie
+					interact_hold_time = 0.0
+			else:
+				is_holding_interact = false
+				interact_hold_time = 0.0
+		else:
+			# Reset, jeśli w trakcie trzymania najedziesz celownikiem na inny obiekt
+			is_holding_interact = false
+			interact_hold_time = 0.0
 
 		# =========================================================================
 		# 2. PRAWY PRZYCISK MYSZY (RMB / interact2) - Podnoszenie, interact2, odkładanie
@@ -238,9 +269,8 @@ func _physics_process(delta: float) -> void:
 	else:
 		speed = WALK_SPEED
 	
-	if Input.is_action_just_pressed("use"):
-		if holding_item == ItemDB.COFFEECUP:
-			print("kawa wjechała")
+	#if Input.is_action_just_pressed("use"):
+		
 
 	# Ruch gracza
 	var input_dir := Input.get_vector("left", "right", "up", "down")
@@ -685,7 +715,7 @@ func try_drop_item() -> void:
 
 	# 5. Instancjonujemy slot
 	var new_slot = slot_scene.instantiate()
-	new_slot.slot_type = new_slot.SlotType.PARCEL
+	new_slot.slot_type = ItemDB.SlotType.PARCEL
 	new_slot.default_item = item_id
 	new_slot.current_item = item_id
 	new_slot.paczkomat_origin = GameplayNumbers.paczko_firmy.NONE
@@ -720,9 +750,9 @@ func get_focused_interactive_target() -> Node:
 		
 		# Małe przedmioty z najwyższym priorytetem: SINGLE, PARCEL oraz SPAWNER
 		var is_pickup_item = hit_collider.has_method("_update_visuals") and ("slot_type" in hit_collider) and (
-			hit_collider.slot_type == hit_collider.SlotType.SINGLE or 
-			hit_collider.slot_type == hit_collider.SlotType.PARCEL or
-			hit_collider.slot_type == hit_collider.SlotType.SPAWNER
+			hit_collider.slot_type == ItemDB.SlotType.SINGLE or 
+			hit_collider.slot_type == ItemDB.SlotType.PARCEL or
+			hit_collider.slot_type == ItemDB.SlotType.SPAWNER
 		)
 		
 		if is_pickup_item:
@@ -734,3 +764,14 @@ func get_focused_interactive_target() -> Node:
 		excluded.append(result.rid)
 
 	return best_target
+
+
+func _handle_item_failsafe(item_id: String) -> void:
+	# Przeszukujemy całe drzewo gry w poszukiwaniu innych slotów
+	var all_slots = get_tree().get_nodes_in_group("slots")
+	for slot in all_slots:
+		if slot.slot_type == ItemDB.SlotType.SINGLE and slot.default_item == item_id:
+			if slot.current_item == ItemDB.NONE: # Respi się tylko jeśli nie wrócił na miejsce
+				slot.current_item = item_id
+				slot._update_visuals()
+				break

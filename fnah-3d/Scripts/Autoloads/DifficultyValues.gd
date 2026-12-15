@@ -67,12 +67,30 @@ class InkData:
 	func _oblicz(t: float) -> void:
 		start_ink = roundi(lerp(_start_ink_easy, _start_ink_hard, t))
 		use_ink = roundi(lerp(_use_ink_easy, _use_ink_hard, t))
+
+class CoffeeData:
+	@export var _coffee_replenish_easy: float = 1
+	@export var _coffee_replenish_hard: float = 0.25
+	@export var _fatigue_start_easy: float = 0.0
+	@export var _fatigue_start_hard: float = 0.25
+	@export var _fatigue_fall_asleep_easy: int = 10
+	@export var _fatigue_fall_asleep_hard: int = 4
 	
+	var coffee_replenish: float
+	var fatigue_start: float
+	var fatigue_fall_asleep: int
 	
+	func oblicz(t:float):
+		coffee_replenish = lerp(_coffee_replenish_easy, _coffee_replenish_hard, t)
+		fatigue_start = lerp(_fatigue_start_easy, _fatigue_start_hard, t)
+		fatigue_fall_asleep = roundi(lerp(_fatigue_fall_asleep_easy, _fatigue_fall_asleep_hard, t))
+
+
 var Mieciu: MieciuData = MieciuData.new()
 var WiFi: WiFiData = WiFiData.new()
 var Power: PowerData = PowerData.new()
 var Ink: InkData = InkData.new()
+var Coffee: CoffeeData = CoffeeData.new()
 var Difficulty: int
 
 # Called when the node enters the scene tree for the first time.
@@ -85,9 +103,10 @@ func _process(delta: float) -> void:
 	pass
 
 
-func calc_diff_setup(difficulty) -> void:
-	Mieciu._oblicz(difficulty)
-	WiFi._oblicz(difficulty)
-	Power._oblicz(difficulty)
-	Ink._oblicz(difficulty)
-	Difficulty = difficulty*4
+func calc_diff_setup(diff) -> void:
+	Mieciu._oblicz(diff)
+	WiFi._oblicz(diff)
+	Power._oblicz(diff)
+	Ink._oblicz(diff)
+	Coffee.oblicz(diff)
+	Difficulty = diff*4
