@@ -96,6 +96,8 @@ func interact(player) -> void:
 		ItemDB.SlotType.PRINTER:
 			if ( player.holding_item == ItemDB.NONE and is_sheet_printed ):
 				player.collect_item(current_item)
+				if( current_item==ItemDB.FILLEDSHEET ):
+					player.helditeminfo = find_child("kartkazapis").find_child("Zawartość").text
 				current_item = ItemDB.NONE
 				_update_visuals()
 			if ( player.holding_item == ItemDB.SHEET ) :
@@ -132,6 +134,8 @@ func interact(player) -> void:
 		ItemDB.SlotType.PARCEL:
 			if ( player.holding_item == ItemDB.NONE ):
 				player.collect_item(current_item)
+				if( current_item==ItemDB.FILLEDSHEET ):
+					player.helditeminfo = find_child("kartkazapis").find_child("Zawartość").text
 				current_item = ItemDB.NONE
 				if ( paczkomat_origin != GameplayNumbers.paczko_firmy.NONE ):
 					GameplayNumbers.close_paczkomat(paczkomat_origin)

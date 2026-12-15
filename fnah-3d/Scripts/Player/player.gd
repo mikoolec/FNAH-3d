@@ -19,6 +19,8 @@ const BOB_FREQ = 2.0
 const BOB_AMP = 0.08
 var t_bob = 0.0
 
+var helditeminfo: String = ""
+
 var camOffset = PI/2
 
 enum State { FREE, SITTING, TRANSITION }
@@ -718,6 +720,9 @@ func try_drop_item() -> void:
 	new_slot.slot_type = ItemDB.SlotType.PARCEL
 	new_slot.default_item = item_id
 	new_slot.current_item = item_id
+	if new_slot.current_item == ItemDB.FILLEDSHEET:
+		new_slot.find_child("kartkazapis").find_child("Zawartość").text = helditeminfo
+	helditeminfo = ""
 	new_slot.paczkomat_origin = GameplayNumbers.paczko_firmy.NONE
 	new_slot.add_to_group("slots")
 
