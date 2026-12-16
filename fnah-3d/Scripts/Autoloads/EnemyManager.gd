@@ -39,17 +39,20 @@ func tick() -> void:
 	# -----  Mietek  -----
 	if not Mietek_attack:
 		var delta_ticks = actual_tick - Mietek_return_tick
-		if delta_ticks >= diff_mietek.time_max or (delta_ticks >= diff_mietek.time_min and randf() < diff_mietek.chance):
+		var multiplier:float = 2.0*float(delta_ticks-diff_mietek.time_min)/float(diff_mietek.time)
+		if delta_ticks >= diff_mietek.time_max or (delta_ticks >= diff_mietek.time_min and randf() < diff_mietek.chance*multiplier):
 			_spawn_mietek()
 	# -----  WiFi    -----
 	if Sabotages.does_wifi_work():
 		var delta_ticks = actual_tick - Wifi_return_tick
-		if delta_ticks >= diff_wifi.time_max or (delta_ticks >= diff_wifi.time_min and randf() < diff_wifi.chance):
+		var multiplier:float = 2.0*float(delta_ticks-diff_wifi.time_min)/float(diff_wifi.time)
+		if delta_ticks >= diff_wifi.time_max or (delta_ticks >= diff_wifi.time_min and randf() < diff_wifi.chance*multiplier):
 			Sabotages.break_wifi()
 	# -----  Korki   -----
 	if Sabotages.do_korki_work():
 		var delta_ticks = actual_tick - Korki_return_tick
-		if delta_ticks >= diff_korki.time_max or (delta_ticks >= diff_korki.time_min and randf() < diff_korki.chance):
+		var multiplier:float = 2.0*float(delta_ticks-diff_korki.time_min)/float(diff_korki.time)
+		if delta_ticks >= diff_korki.time_max or (delta_ticks >= diff_korki.time_min and randf() < diff_korki.chance*multiplier):
 			Sabotages.break_korki()
 	# --------------------
 

@@ -155,27 +155,29 @@ func _physics_process(delta: float) -> void:
 			target.slot_type == ItemDB.SlotType.BIGTRASH or
 			target.slot_type == ItemDB.SlotType.LAMINATOR
 		)
+		
+		
+		var can_lmb_interact = is_valid_target and not is_pickup_item and target.has_method("interact")
+		if can_lmb_interact and target == computer and current_state != State.SITTING:
+			can_lmb_interact = false
 
 		# =========================================================================
 		# 1. LEWY PRZYCISK MYSZY (LMB / interact) - Świat, PC, Drukarka, Śmietniki
 		# =========================================================================
-		if is_valid_target and not is_pickup_item and target.has_method("interact"):
-			if target == computer:
-				if current_state == State.SITTING:
-					%InteractText.show()
-					if Input.is_action_just_pressed("interact"):
-						target.interact()
-			else:
-				%InteractText.show()
-				if Input.is_action_just_pressed("interact"):
-					if is_machine_slot:
-						target.interact(self) # Przekazuje gracza do śmietnika / drukarki
-					else:
-						target.interact()
+		if can_lmb_interact:
+			is_holding_interact = false
+			interact_hold_time = 0.0
+			%InteractText.show()
+			
+			if Input.is_action_just_pressed("interact"):
+				if is_machine_slot:
+					target.interact(self) # Przekazuje gracza do śmietnika / drukarki
+				else:
+					target.interact()
 		# ==============
 		# użycie przedmiotu na sobie
 		# ==============
-		elif not is_valid_target:
+		else:
 			if Input.is_action_just_pressed("interact"):
 				is_holding_interact = true
 				interact_hold_time = 0.0
@@ -183,7 +185,6 @@ func _physics_process(delta: float) -> void:
 			if is_holding_interact and Input.is_action_pressed("interact"):
 				interact_hold_time += delta
 				
-				# Przykład: akcja po przytrzymaniu przez 1.5 sekundy
 				if interact_hold_time >= 0.5:
 					if holding_item == ItemDB.COFFEECUP:
 						_handle_item_failsafe(holding_item)
@@ -195,10 +196,7 @@ func _physics_process(delta: float) -> void:
 			else:
 				is_holding_interact = false
 				interact_hold_time = 0.0
-		else:
-			# Reset, jeśli w trakcie trzymania najedziesz celownikiem na inny obiekt
-			is_holding_interact = false
-			interact_hold_time = 0.0
+		
 
 		# =========================================================================
 		# 2. PRAWY PRZYCISK MYSZY (RMB / interact2) - Podnoszenie, interact2, odkładanie
@@ -206,6 +204,8 @@ func _physics_process(delta: float) -> void:
 		if is_pickup_item:
 			%Interact2Text.show()
 			if Input.is_action_just_pressed("interact2"):
+				is_holding_interact = false
+				interact_hold_time = 0.0
 				target.interact(self)
 		elif is_valid_target and target.has_method("interact2"):
 			%Interact2Text.show()

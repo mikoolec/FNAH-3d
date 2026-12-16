@@ -14,12 +14,14 @@ class MieciuData:
 	var time_max: int
 	var chance: float
 	var degrees: int
+	var time: int
 	
 	func _oblicz(t: float) -> void:
 		time_min = roundi(lerp(_time_min_easy, _time_min_hard, t))
 		time_max = roundi(lerp(_time_max_easy, _time_max_hard, t))
 		chance = lerp(_chance_easy, _chance_hard, t)
 		degrees = lerp(_degrees_easy, _degrees_hard, t)
+		time = time_max - time_min
 
 class WiFiData:
 	@export var _time_min_easy: int = 180
@@ -32,11 +34,13 @@ class WiFiData:
 	var time_min: int
 	var time_max: int
 	var chance: float
+	var time: int
 	
 	func _oblicz(t: float) -> void:
 		time_min = roundi(lerp(_time_min_easy, _time_min_hard, t))
 		time_max = roundi(lerp(_time_max_easy, _time_max_hard, t))
 		chance = lerp(_chance_easy, _chance_hard, t)
+		time = time_max - time_min
 
 class PowerData:
 	@export var _time_min_easy: int = 180
@@ -49,11 +53,13 @@ class PowerData:
 	var time_min: int
 	var time_max: int
 	var chance: float
+	var time: int
 	
 	func _oblicz(t: float) -> void:
 		time_min = roundi(lerp(_time_min_easy, _time_min_hard, t))
 		time_max = roundi(lerp(_time_max_easy, _time_max_hard, t))
 		chance = lerp(_chance_easy, _chance_hard, t)
+		time = time_max - time_min
 
 class InkData:
 	@export var _start_ink_easy: int = 100
@@ -80,7 +86,7 @@ class CoffeeData:
 	var fatigue_start: float
 	var fatigue_fall_asleep: int
 	
-	func oblicz(t:float):
+	func _oblicz(t:float):
 		coffee_replenish = lerp(_coffee_replenish_easy, _coffee_replenish_hard, t)
 		fatigue_start = lerp(_fatigue_start_easy, _fatigue_start_hard, t)
 		fatigue_fall_asleep = roundi(lerp(_fatigue_fall_asleep_easy, _fatigue_fall_asleep_hard, t))
@@ -91,7 +97,7 @@ class RequiredMaterialsData:
 	
 	var laminator_breaks: int
 	
-	func oblicz(t:float):
+	func _oblicz(t:float):
 		laminator_breaks = roundi(lerp(_laminator_breaks_easy, _laminator_breaks_hard, t))
 
 var Mieciu: MieciuData = MieciuData.new()
@@ -117,6 +123,6 @@ func calc_diff_setup(diff) -> void:
 	WiFi._oblicz(diff)
 	Power._oblicz(diff)
 	Ink._oblicz(diff)
-	Coffee.oblicz(diff)
-	RequiredMaterials.oblicz(diff)
-	Difficulty = diff*4
+	Coffee._oblicz(diff)
+	RequiredMaterials._oblicz(diff)
+	Difficulty = diff
