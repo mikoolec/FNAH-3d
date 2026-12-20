@@ -107,6 +107,17 @@ func _can_fall() -> bool:
 		and not _player.player_climbing \
 		and not _player.is_ragdolling
 
+func nap(t:int) -> void:
+	if not _asleep:
+		_asleep = true
+		_overlay_alpha = 1.0
+		_overlay.modulate.a = 1.0
+		GameManager.skip_time(t)
+		if _fall_cooldown <= 0.0 and _can_fall():
+			_player.start_ragdoll()
+			_fall_cooldown = FALL_COOLDOWN
+		await get_tree().create_timer(5).timeout
+		_asleep = false
 
 func _fall_asleep() -> void:
 	_asleep = true

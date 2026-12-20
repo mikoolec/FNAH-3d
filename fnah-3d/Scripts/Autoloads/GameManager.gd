@@ -66,6 +66,9 @@ func _process(delta: float) -> void:
 # STEROWANIE PRZEBIEGIEM GRY
 # =========================================================================
 
+func skip_time(t:int)->void: #in game hours as t
+	print("this should be skipping time by ",t," hours. mieciu zrup :P")
+
 func start_game() -> void:
 	# BARDZO tymczasowe rozwiązanie bo nie mogłem znaleźć co odpala grę
 	tymczas_num += 1
