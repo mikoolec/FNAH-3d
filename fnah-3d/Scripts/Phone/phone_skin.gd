@@ -56,6 +56,7 @@ func _ready() -> void:
 	_style_icons()
 	_style_nav()
 	_attach_app_skins()
+	_attach_notifier()
 
 
 func _style_wallpaper() -> void:
@@ -208,3 +209,10 @@ func _attach(app_name: String, skin_class: GDScript) -> void:
 	var skin: Node = skin_class.new()
 	skin.name = app_name + "Skin"
 	app.add_child(skin)
+
+
+# Powiadomienia (baner u góry) - dodawane na końcu, żeby ich węzły były nad wszystkim
+func _attach_notifier() -> void:
+	var n := PhoneNotifier.new()
+	n.name = "PhoneNotifier"
+	_phone.add_child(n)
