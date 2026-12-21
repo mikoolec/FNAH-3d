@@ -21,6 +21,7 @@ func _on_button_pressed() -> void:
 	print("Wybrana noc: ", night.value, " z 1 - 6")
 	print("Wybrana trudność: ", diff.value, " z 0 - 1")
 	print("Sumaryczna trudność: ", difficulty, " z 0 - 1")
+	DiffData.set_n_d(diff.value, night.value)
 	DiffData.calc_diff_setup(difficulty)
 	print("dla mietka min czas to ", DiffData.Mieciu.time_min)
 	print(" = ")

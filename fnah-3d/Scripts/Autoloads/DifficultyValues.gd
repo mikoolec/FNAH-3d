@@ -100,13 +100,25 @@ class RequiredMaterialsData:
 	func _oblicz(t:float):
 		laminator_breaks = roundi(lerp(_laminator_breaks_easy, _laminator_breaks_hard, t))
 
+class PlayerData:
+	@export var _health_easy: int = 5
+	@export var _health_hard: int = 1
+	
+	var health: int
+	
+	func oblicz(t:float, d:float):
+		health = roundi(lerp(_health_easy, _health_hard, d))
+
 var Mieciu: MieciuData = MieciuData.new()
 var WiFi: WiFiData = WiFiData.new()
 var Power: PowerData = PowerData.new()
 var Ink: InkData = InkData.new()
 var Coffee: CoffeeData = CoffeeData.new()
 var RequiredMaterials: RequiredMaterialsData = RequiredMaterialsData.new()
+var Player: PlayerData = PlayerData.new()
 var Difficulty: int
+var Diff: float
+var Night: int
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -117,6 +129,9 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 
+func set_n_d(d:float, n:int):
+	Diff = d
+	Night = n
 
 func calc_diff_setup(diff) -> void:
 	Mieciu._oblicz(diff)
@@ -125,4 +140,5 @@ func calc_diff_setup(diff) -> void:
 	Ink._oblicz(diff)
 	Coffee._oblicz(diff)
 	RequiredMaterials._oblicz(diff)
+	Player.oblicz(diff, Diff)
 	Difficulty = diff

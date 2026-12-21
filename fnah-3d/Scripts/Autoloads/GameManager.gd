@@ -49,6 +49,8 @@ var delivered_files: Array[String] = []
 var _last_minute: int = -1
 var _last_hour: int = -1
 
+var current_health: int
+
 
 func _process(delta: float) -> void:
 	if state != GameState.PLAYING:
@@ -79,6 +81,7 @@ func start_game() -> void:
 func start_night(night: int) -> void:
 	EnemyManager.start_real()
 	Sabotages.set_paths()
+	current_health = DiffData.Player.health
 	current_night = clampi(night, 1, NIGHTS.size())
 	elapsed_seconds = 0.0
 	night_progress = 0.0
